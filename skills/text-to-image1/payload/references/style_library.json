@@ -1,0 +1,191 @@
+{
+  "version": "1.0.0",
+  "purpose": "风格库。同活动多图风格统一（用户选定项）靠 style_lock 从本库确定性地锁定一套风格参数，而非每次随机。",
+  "styles": [
+    {
+      "code": "flat_vector",
+      "name": "扁平矢量插画",
+      "prompt_zh": "扁平矢量插画风格，简洁几何造型，大面积色块，粗描边，无渐变噪点",
+      "prompt_en": "flat vector illustration, simple geometric shapes, bold color blocks, clean outlines, no noise",
+      "palette": [
+        "#2E5BFF",
+        "#FFB400",
+        "#12B886",
+        "#FF6B6B"
+      ],
+      "lighting": "均匀柔和的环境光，无强烈阴影",
+      "suitable_for": [
+        "互联网活动",
+        "产品发布",
+        "运营推广",
+        "培训宣讲",
+        "节日海报"
+      ],
+      "avoid": [
+        "写实人物特写",
+        "复杂纹理"
+      ],
+      "lighting_en": "soft even ambient light, no harsh shadows"
+    },
+    {
+      "code": "tech_blue",
+      "name": "科技蓝光影",
+      "prompt_zh": "科技感蓝色调，渐变光效，抽象数据流与几何网格，未来感，高清渲染",
+      "prompt_en": "tech blue tone, gradient glow, abstract data flow and geometric grid, futuristic, high-definition render",
+      "palette": [
+        "#0A2540",
+        "#1E6FFF",
+        "#00D4FF",
+        "#7CE7FF"
+      ],
+      "lighting": "冷色调边缘光，局部辉光",
+      "suitable_for": [
+        "科技会议",
+        "数字化",
+        "AI 主题",
+        "能源电力",
+        "智能制造",
+        "数据安全"
+      ],
+      "avoid": [
+        "暖色生活场景",
+        "手绘涂鸦"
+      ],
+      "lighting_en": "cool-toned rim light with localized glow"
+    },
+    {
+      "code": "warm_photo",
+      "name": "暖调纪实摄影",
+      "prompt_zh": "暖色调纪实摄影风格，自然光，真实人物互动，浅景深，生活化场景",
+      "prompt_en": "warm-toned documentary photography, natural light, real human interaction, shallow depth of field, everyday scene",
+      "palette": [
+        "#F5E6D3",
+        "#D98A4B",
+        "#8C5A3C",
+        "#3E4A59"
+      ],
+      "lighting": "黄金时刻侧光，柔和暖调",
+      "suitable_for": [
+        "公益活动",
+        "团队建设",
+        "社区服务",
+        "企业文化",
+        "人物故事"
+      ],
+      "avoid": [
+        "抽象概念",
+        "纯图形构成"
+      ],
+      "lighting_en": "golden-hour side light, soft warm tone"
+    },
+    {
+      "code": "ink_wash",
+      "name": "国风水墨",
+      "prompt_zh": "中国风水墨风格，留白构图，淡彩晕染，笔触写意，宣纸质感",
+      "prompt_en": "Chinese ink wash style, negative-space composition, light color wash, expressive brushwork, rice paper texture",
+      "palette": [
+        "#F7F4EC",
+        "#2B2B2B",
+        "#9E3D32",
+        "#6B7C6B"
+      ],
+      "lighting": "柔和散射光，淡雅",
+      "suitable_for": [
+        "传统文化",
+        "节庆民俗",
+        "政策解读",
+        "国企形象",
+        "城市人文"
+      ],
+      "avoid": [
+        "赛博朋克",
+        "强对比霓虹"
+      ],
+      "lighting_en": "soft diffused light, elegant and subtle"
+    },
+    {
+      "code": "3d_render",
+      "name": "3D 立体渲染",
+      "prompt_zh": "3D 立体渲染，柔和材质，圆润造型，等距视角，柔和阴影，高细节",
+      "prompt_en": "3D render, soft materials, rounded forms, isometric view, soft shadows, high detail",
+      "palette": [
+        "#FFD9A0",
+        "#7BD3EA",
+        "#A0E7A0",
+        "#FFA0C9"
+      ],
+      "lighting": "三点柔光，柔和投影",
+      "suitable_for": [
+        "产品展示",
+        "流程示意",
+        "数据可视化",
+        "教育培训",
+        "儿童科普"
+      ],
+      "avoid": [
+        "写实人像",
+        "复杂手绘笔触"
+      ],
+      "lighting_en": "three-point soft lighting with gentle shadows"
+    },
+    {
+      "code": "minimal_geo",
+      "name": "极简几何",
+      "prompt_zh": "极简几何构成，大量留白，单一主色，克制的点缀色，高级感，无多余元素",
+      "prompt_en": "minimal geometric composition, generous negative space, single dominant color, restrained accent, premium feel, no extra elements",
+      "palette": [
+        "#FFFFFF",
+        "#111111",
+        "#E4572E",
+        "#A8DADC"
+      ],
+      "lighting": "柔和均匀，弱阴影",
+      "suitable_for": [
+        "高端发布会",
+        "金融",
+        "战略合作",
+        "年度报告",
+        "品牌主张"
+      ],
+      "avoid": [
+        "热闹街头",
+        "多元素堆叠"
+      ],
+      "lighting_en": "soft even lighting, minimal shadows"
+    },
+    {
+      "code": "paper_cut",
+      "name": "剪纸层叠",
+      "prompt_zh": "剪纸风层叠纸艺，层次分明，纸感纹理，投影立体，手作温度",
+      "prompt_en": "layered paper-cut art, distinct layers, paper texture, dimensional shadows, handcrafted warmth",
+      "palette": [
+        "#FFE3E3",
+        "#FFC9A0",
+        "#8FB8A8",
+        "#5C6B73"
+      ],
+      "lighting": "柔和顶光，层间投影清晰",
+      "suitable_for": [
+        "节日节气",
+        "非遗民俗",
+        "亲子活动",
+        "社区文化"
+      ],
+      "avoid": [
+        "科技感",
+        "金属质感"
+      ],
+      "lighting_en": "soft top light with clear inter-layer shadows"
+    }
+  ],
+  "style_lock": {
+    "description": "同一活动（activity_id）下的多张图必须锁定同一套风格参数，避免「拼在一起像不同人做的」。",
+    "algorithm": "对 activity_id 做稳定哈希（md5 前 8 位 → 整数）后对风格库取模，保证同活动每次运行结果一致；可用 --style 显式覆盖。",
+    "locked_fields": [
+      "style_code",
+      "palette",
+      "lighting",
+      "composition_language"
+    ]
+  }
+}

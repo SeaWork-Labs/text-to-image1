@@ -1,0 +1,48 @@
+{
+  "_usage": "AI 精修分镜时使用：先跑 analyze_article.py 得到初稿，再按文章重点替换 subject/scene/props 为更贴切的描述（中英文都要给），然后交给 check_shots.py 校验。",
+  "meta": {
+    "activity_id": "活动标识，同活动多图共用（决定风格锁定结果）",
+    "title": "资讯或活动标题",
+    "source_file": "原文文件名",
+    "content_type": "conference",
+    "date": "2026-09-29",
+    "image_dir": "images"
+  },
+  "style_lock": {
+    "style_code": "tech_blue",
+    "style_name": "科技蓝光影",
+    "palette": ["#0A2540", "#1E6FFF", "#00D4FF", "#7CE7FF"],
+    "lighting": "冷色调边缘光，局部辉光",
+    "lock_reason": "由 analyze_article.py 按内容类型或 activity_id 稳定哈希锁定"
+  },
+  "shots": [
+    {
+      "id": "S-01",
+      "role": "main",
+      "composition": "center_hero",
+      "composition_name": "中心主体",
+      "subject": "画面主体（中文）",
+      "subject_en": "the visual subject (English, 必填否则英文提示词会退化为泛化描述)",
+      "scene": "场景环境（中文）",
+      "scene_en": "scene description in English",
+      "props": ["道具1", "道具2"],
+      "props_en": ["prop one", "prop two"],
+      "mood": "情绪基调（需与 scene_elements.mood_to_palette 的键一致）",
+      "mood_en": "mood in English",
+      "prompt_zh": "中文提示词 ≥30 字：风格+主体+场景+道具+情绪+构图+配色+光线+安全后缀",
+      "prompt_en": "English prompt ≥40 chars, MUST be pure English (no Chinese characters)",
+      "negative_prompt": "负向提示词，不得为空",
+      "size": "1024x1024",
+      "source_excerpt": "该图对应的原文片段（用于溯源，不得为空）",
+      "file": "生成后的文件名，生成前留空",
+      "status": "pending"
+    }
+  ],
+  "_quality_gates": {
+    "shots": "3-5 张，至少 1 张 role=main",
+    "compositions": "至少 3 种不同构图（只换措辞不算多候选）",
+    "prompt_zh": "≥30 字",
+    "prompt_en": "≥40 字符且纯英文",
+    "forbidden": "品牌名、IP 形象、艺术家个人风格、真实人物姓名、敏感内容一律不得出现在正向提示词"
+  }
+}

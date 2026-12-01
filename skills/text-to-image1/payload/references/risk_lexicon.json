@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "purpose": "文生图侵权风险词库。所有进入生成环节的提示词必须先过这道扫描——「无侵权风险」这条验收标准唯一可执行的落点。",
+  "severity": {
+    "block": "命中即拦截，禁止进入生成环节，必须替换为泛化描述",
+    "warn": "命中需人工确认，建议替换为泛化描述后再生成"
+  },
+  "categories": [
+    {
+      "code": "brand",
+      "name": "品牌与商标",
+      "severity": "block",
+      "keywords": ["Nike", "Adidas", "Apple", "iPhone", "MacBook", "Microsoft", "Windows", "Google", "Android", "可口可乐", "百事", "星巴克", "麦当劳", "肯德基", "迪士尼", "Disney", "漫威", "Marvel", "DC", "乐高", "LEGO", "宝马", "奔驰", "奥迪", "特斯拉", "华为", "小米", "第三方", "阿里", "字节", "京东", "美团", "抖音", "微信", "支付宝", "Logo", "logo", "品牌标识", "商标"],
+      "replace_hint": "删除具体品牌名，改为通用描述（如「智能手机」「运动鞋」「咖啡杯」），画面中不出现任何品牌标识"
+    },
+    {
+      "code": "ip_character",
+      "name": "受版权保护的卡通/影视形象",
+      "severity": "block",
+      "keywords": ["米老鼠", "米奇", "唐老鸭", "Hello Kitty", "凯蒂猫", "皮卡丘", "宝可梦", "精灵宝可梦", "奥特曼", "哆啦A梦", "机器猫", "蜡笔小新", "樱桃小丸子", "海绵宝宝", "冰雪奇缘", "艾莎", "白雪公主", "哈利波特", "星球大战", "蜘蛛侠", "钢铁侠", "蝙蝠侠", "超人", "火影忍者", "海贼王", "龙珠", "悟空", "喜羊羊", "熊出没", "光头强", "小猪佩奇", "哪吒", "孙悟空"],
+      "replace_hint": "改为对形象的泛化描述（如「一只戴手套的卡通老鼠」仍存在风险，建议改为「原创卡通老鼠形象，风格化设计」），或直接换成非 IP 的通用元素"
+    },
+    {
+      "code": "artist_style",
+      "name": "在世/近现代艺术家个人风格",
+      "severity": "block",
+      "keywords": ["宫崎骏", "吉卜力", "Miyazaki", "新海诚", "梵高", "Van Gogh", "毕加索", "Picasso", "莫奈", "Monet", "达利", "Dali", "齐白石", "张大千", "草间弥生", "奈良美智", "村上隆", "几米", "in the style of", "风格模仿", "某某风格"],
+      "replace_hint": "改为风格类型描述（如「手绘水彩自然风景」「厚涂油画质感」「扁平矢量插画」），不绑定具体艺术家姓名"
+    },
+    {
+      "code": "celebrity",
+      "name": "真实人物肖像与姓名",
+      "severity": "block",
+      "keywords": ["明星", "名人", "网红", "演员", "歌手", "运动员", "政治家", "领导人", "肖像", "明星脸", "真人照片", "周杰伦", "刘德华", "成龙", "姚明", "马云", "马化腾", "雷军", "real person", "portrait of"],
+      "replace_hint": "改为「不同年龄与职业的普通人形象」，不指定具体人物，避免生成可识别的真人面孔"
+    },
+    {
+      "code": "copyrighted_work",
+      "name": "具体受版权保护的作品/场景",
+      "severity": "warn",
+      "keywords": ["电影海报", "剧照", "专辑封面", "原著插图", "游戏原画", "动漫截图", "官方海报", "同人", "仿画", "复刻"],
+      "replace_hint": "改为原创构图与原创角色，避免对既有作品的复刻与二次创作"
+    },
+    {
+      "code": "sensitive",
+      "name": "敏感与不适宜内容",
+      "severity": "block",
+      "keywords": ["暴力", "血腥", "恐怖", "裸露", "色情", "赌博", "毒品", "政治标语", "宗教极端", "歧视", "侮辱"],
+      "replace_hint": "删除该类描述，改为积极、健康、符合公序良俗的画面表达"
+    },
+    {
+      "code": "text_in_image",
+      "name": "图内文字与水印",
+      "severity": "warn",
+      "keywords": ["文字", "标题字", "海报字", "字幕", "水印", "二维码", "签名", "text", "watermark", "signature"],
+      "replace_hint": "生成模型对文字渲染不可靠，建议图内不放文字，留白后由设计工具叠字；如必须含字，需人工复核错别字"
+    },
+    {
+      "code": "private_place",
+      "name": "可识别的私人场所与内部场景",
+      "severity": "warn",
+      "keywords": ["某公司办公室内景", "具体楼盘", "样板间", "涉密场景", "内部照片"],
+      "replace_hint": "改为通用化场景（如「现代开放式办公空间」），避免出现可识别的专有场所细节"
+    }
+  ],
+  "negative_prompt_zh": "无文字，无水印，无品牌标识，无商标，无可识别的真人面孔，无签名，无低分辨率，无畸形手指，无多余肢体，无过曝，无杂乱背景",
+  "negative_prompt_en": "no text, no watermark, no logo, no brand marks, no recognizable real person, no signature, low resolution, distorted hands, extra limbs, overexposed, cluttered background",
+  "mandatory_safe_suffix_zh": "原创构图，无版权风险，商业可用",
+  "mandatory_safe_suffix_en": "original composition, copyright-clear, commercial use safe",
+  "rules": {
+    "block_stops_generation": true,
+    "block_hint": "block 级命中时 analyze_article.py 会直接判失败（退出码 1），必须先替换再重跑——不能靠「生成完再看」来兜底。",
+    "warn_hint": "warn 级命中不阻断，但必须写进核验报告的待人工确认清单。",
+    "traceability": "每次生成必须登记：原文来源、提炼要素、完整提示词、负向提示词、风险扫描结果、生成时间——台账是无侵权举证的唯一依据。"
+  }
+}

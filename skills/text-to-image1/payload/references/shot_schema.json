@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "purpose": "分镜清单（shot list）字段定义与质量门槛。AI 填写、脚本校验，改规则不改代码。",
+  "fields": {
+    "meta": {
+      "activity_id": "string, 活动/专题标识，同活动多图共用，用于风格锁定",
+      "title": "string, 资讯或活动标题",
+      "source_file": "string, 原文文件名",
+      "content_type": "enum: conference|activity_promo|product_launch|recruitment|public_welfare|festival|policy|training|team_culture|industry_tech|general",
+      "date": "string, YYYY-MM-DD",
+      "image_dir": "string, 图片输出目录（相对路径），不随技能包分发"
+    },
+    "style_lock": {
+      "style_code": "enum, 取自 style_library.styles[].code",
+      "style_name": "string",
+      "palette": "array[string], 十六进制色值",
+      "lighting": "string",
+      "lock_reason": "string, 说明为何选此风格"
+    },
+    "shots": {
+      "id": "string, S-01 格式，唯一",
+      "role": "enum: main（主视觉）| variant（候选变体）| support（辅助插图）",
+      "composition": "enum, 取自 composition_templates.templates[].code",
+      "subject": "string, 画面主体",
+      "scene": "string, 场景环境",
+      "props": "array[string], 道具元素",
+      "mood": "string, 情绪基调",
+      "prompt_zh": "string, 中文提示词，>=30 字，含风格+主体+场景+构图+光线+安全后缀",
+      "prompt_en": "string, 英文提示词，>=40 字符，含风格+主体+场景+构图+光线+安全后缀",
+      "negative_prompt": "string, 负向提示词，不得为空",
+      "size": "string, WxH，默认 1024x1024",
+      "source_excerpt": "string, 该图对应的原文依据片段（可追溯）",
+      "file": "string, 生成后的文件名（生成前为空）",
+      "status": "enum: pending | generated | rejected"
+    }
+  },
+  "quality_gates": {
+    "min_shots": 3,
+    "max_shots": 5,
+    "require_one_main": true,
+    "require_prompt_length": true,
+    "require_negative_prompt": true,
+    "require_source_excerpt": true,
+    "forbid_block_risk": true,
+    "consistent_style": true,
+    "min_distinct_compositions": 3,
+    "note": "同一 shot list 内所有 shot 的 style_lock 必须一致，且至少 3 种不同构图——只换提示词措辞不算候选。"
+  },
+  "traceability": {
+    "manifest_fields": ["activity_id", "title", "source_file", "content_type", "style_lock", "generated_at", "generator", "risk_scan", "license_note"],
+    "license_note_default": "本图为 AI 根据原文要素原创生成，提示词已通过侵权风险词扫描，未使用任何品牌标识、受版权保护形象、艺术家个人风格或真实人物肖像；画面不含文字与水印。商用前建议由法务按最终用途复核。",
+    "disclaimer": "AI 生成内容在不同司法辖区的可版权性与署名要求仍在演进，重要商用场景请保留生成台账并咨询法务。"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "purpose": "构图模板。多候选（3-5 张供挑）之间的差异主要来自构图，而不是换风格——这样一组图才像同一套物料。",
+  "templates": [
+    {
+      "code": "center_hero",
+      "name": "中心主体",
+      "prompt_zh": "主体居中，正面视角，对称构图，背景简洁虚化，视线聚焦于主体",
+      "prompt_en": "centered subject, frontal view, symmetrical composition, clean blurred background, focus on the subject",
+      "best_for": ["主视觉", "封面首图", "产品主体"],
+      "negative_bias": "避免背景元素抢视线"
+    },
+    {
+      "code": "left_text_right",
+      "name": "左图右文留白",
+      "prompt_zh": "构图偏左，右侧留出大面积干净留白便于后期叠加标题，主体位于画面左侧三分之一处",
+      "prompt_en": "subject placed on the left third, large clean negative space on the right for later headline overlay",
+      "best_for": ["公众号封面", "banner", "需要叠标题的图"],
+      "negative_bias": "右侧不得出现杂乱元素"
+    },
+    {
+      "code": "wide_scene",
+      "name": "场景全景",
+      "prompt_zh": "广角场景全景，环境交代完整，人物与空间关系清晰，层次分明",
+      "prompt_en": "wide-angle full scene, complete environmental context, clear spatial relationship, layered depth",
+      "best_for": ["活动纪实", "会议现场", "团队合影式构图"],
+      "negative_bias": "避免人物面部特写"
+    },
+    {
+      "code": "top_down",
+      "name": "俯视平铺",
+      "prompt_zh": "俯视45度平铺视角，物件整齐排布，秩序感强，适合展示元素集合",
+      "prompt_en": "45-degree top-down flat lay, neatly arranged objects, strong sense of order",
+      "best_for": ["物料展示", "元素集合", "节庆物件"],
+      "negative_bias": "避免透视畸变"
+    },
+    {
+      "code": "close_up",
+      "name": "细节特写",
+      "prompt_zh": "局部特写，浅景深，质感细节清晰，背景柔化",
+      "prompt_en": "close-up detail shot, shallow depth of field, crisp texture, softened background",
+      "best_for": ["质感表达", "氛围图", "辅助插图"],
+      "negative_bias": "避免人脸可识别特写"
+    },
+    {
+      "code": "symbolic",
+      "name": "概念象征",
+      "prompt_zh": "概念化象征构图，用抽象元素隐喻主题，不出现具体人物，留白充足",
+      "prompt_en": "symbolic conceptual composition, abstract elements metaphorically representing the theme, no specific person, ample negative space",
+      "best_for": ["政策解读", "理念表达", "抽象主题"],
+      "negative_bias": "避免过于具象导致歧义"
+    }
+  ],
+  "candidate_plan": {
+    "description": "单次默认产出 3-5 张候选：1 张主视觉 + 其余为不同构图的变体，风格与配色保持一致。",
+    "default_count": 4,
+    "min_count": 3,
+    "max_count": 5,
+    "recommended_order": ["center_hero", "left_text_right", "wide_scene", "symbolic", "close_up"]
+  }
+}
